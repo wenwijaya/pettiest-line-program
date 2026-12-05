@@ -11,7 +11,13 @@ const LINE =
 const MAX_CHARS = 140;
 
 function main(): void {
-  const line = LINE.length > MAX_CHARS ? LINE.slice(0, MAX_CHARS) : LINE;
+  // The gate allows exactly one line of 1 to 140 characters: collapse any
+  // stray line break so the output is always a single line, then cap it.
+  const singleLine = LINE.replace(/\s*\n\s*/g, " ").trim();
+  const line =
+    singleLine.length > MAX_CHARS
+      ? singleLine.slice(0, MAX_CHARS)
+      : singleLine;
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
   try {
     mkdirSync(outDir, { recursive: true });
